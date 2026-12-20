@@ -101,7 +101,7 @@ relative so the same page works there; its form only says it is a preview.
 - His officers' round, 10 Nov 2026 (https://claude.ai/artifact/PDMZagr8SRjMTXWGgeXJvS; Godzilla, Grandma, simplicity,
   clutter, delight, words and a second consistency round, their notes in `.officers/`). The plain bugs and what fell
   outside his own sets were fixed straight away: "fix those objective ones and update the quiz with just the taste ones"
-  (Carl). A box of only spaces is empty and an email with no dot after the @ or ending .con is turned away, in the
+  (Carl). A box of only spaces is empty (and, since the Godzilla round of 19 Dec 2026, one of only characters that draw nothing: zero-width, emoji marks, tag letters) and an email with no dot after the @ or ending .con is turned away, in the
   browser's own words; a song that didn't load loads again on play; the browser leaves the bar's room above whatever it
   scrolls to (`scroll-padding-top`); a record picked while the bar's play glides down stays on; the spam trap is hidden
   from screen readers; the covers' words in two of the six sizes (15 Encode, 13 Krub) and frames 3 and square; the deck's
