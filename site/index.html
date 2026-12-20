@@ -611,8 +611,15 @@ addEventListener("scroll", fillBar, { passive: true }); fillBar();
    browser checks the form, every box loses the spaces round it, so one of only spaces is empty and the browser's own
    "fill out this field" comes up; the email box's pattern wants a dot after the @ and turns away .con and its cousins,
    with the browser's own words. */
+/* NOTHING A PERSON CAN SEE IS EMPTY TOO (Godzilla, 19 Dec 2026): trim() leaves the characters that draw nothing (a
+   zero-width space, the joiners, the direction marks, a Braille blank, the Hangul fillers) and the marks that only change
+   the character before them (an emoji's variation selector, tag letters), so a Name of only those sent and the thank-you
+   said "Thanks, !". The same test as HOMEGROWN's hasVisibleText (ss-frontend src/lib/visibleText.ts), copied. */
+const INVISIBLE = /[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFEFF\uFFA0]/gu;
+const MODIFIERS = /[\uFE00-\uFE0F\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/gu;
+const visibleText = v => { const t = String(v ?? "").replace(INVISIBLE, "").trim(); return t.replace(MODIFIERS, "").trim() ? t : ""; };
 $("form").querySelector("button[type=submit]").addEventListener("click", () => {
-  for (const el of $("form").querySelectorAll("input:not([type=hidden]), textarea")) el.value = el.value.trim();
+  for (const el of $("form").querySelectorAll("input:not([type=hidden]), textarea")) el.value = visibleText(el.value) ? el.value.trim() : "";
 });
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -624,7 +631,7 @@ $("form").addEventListener("submit", async e => {
     if (!r.ok) throw 0;
     /* THE THANK-YOU TAKES THE FORM'S PLACE, with their first name and his own sentence word for word ("Use DRAFT 1"
        twice on the officers' round, 10 Nov 2026), so the visit ends on something finished, not an empty form. */
-    const first = (new FormData(f).get("name") || "").trim().split(/\s+/)[0];
+    const first = visibleText(new FormData(f).get("name")).split(/\s+/)[0];
     $("thanks-h").textContent = first ? `Thanks, ${first}!` : "Thanks!";
     f.reset(); f.hidden = true; $("thanks").hidden = false; $("thanks").focus({ preventScroll: true }); msg.textContent = "";
   } catch {
